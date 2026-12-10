@@ -1,6 +1,7 @@
 `include "timing_params.vh"
 
 // Active pixel window + zero-based coordinates inside the window.
+// 窗外坐标的处置（驱零/粘末）统一交给 origin_pick 裁决，本模块只给原始零基刻度。
 module active_window (
     input  wire [`X_W:0]        h_count,
     input  wire [`Y_W:0]        v_count,
@@ -17,6 +18,7 @@ module active_window (
     assign v_active = (v_count >= V0) && (v_count < (V0 + `V_ACTIVE_W));
     assign de = h_active & v_active;
 
-    assign pix_x = de ? (h_count - H0) : {`X_W{1'b0}};
-    assign pix_y = de ? (v_count - V0) : {`Y_W{1'b0}};
+    // 窗内零基起算的规矩不动；窗外不再就地清零，交由 origin_pick 听边裁决。
+    assign pix_x = h_count - H0;
+    assign pix_y = v_count - V0;
 endmodule

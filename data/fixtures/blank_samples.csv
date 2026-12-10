@@ -1,0 +1,29 @@
+# 消隐坐标听边样点清单（口径的单一事实来源）。
+# kind:
+#   long_porch  长肩样本：驱零/粘末两列必须整表相反，对拍激励覆盖四处肩区锚点
+#   short_porch 短肩样本：听边贯通，两口径都走同一裁决，不允许另说一套
+#   neighbor    邻签禁串旁路样点：邻路窗内坐标不得被本笔消隐裁决改写，样点保持原样
+# 行尾不得加注释外的额外字段；harness/blank_policy.py 读本表。
+scenario,kind
+coord_zero_blank,long_porch
+tall_porch,long_porch
+wide_porch,long_porch
+compact_base,short_porch
+wide_active,short_porch
+narrow_active,short_porch
+long_hsync,short_porch
+long_vsync,short_porch
+porch_line_shift,short_porch
+porch_frame_shift,short_porch
+de_level_probe,short_porch
+de_edge_probe,short_porch
+midrst_early,short_porch
+midrst_late,short_porch
+frame_end_stamp,short_porch
+batch_two_good,short_porch
+batch_one_bad_porch,short_porch
+batch_mixed,short_porch
+slot_a_baseline,neighbor
+slot_b_neighbor,neighbor
+dual_a,neighbor
+dual_b,neighbor

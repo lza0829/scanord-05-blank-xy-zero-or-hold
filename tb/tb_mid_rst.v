@@ -20,6 +20,7 @@ module tb_mid_rst;
         .pol_v_low (1'b1),
         .mid_arm   (mid_arm),
         .mid_line  (5'd5),
+        .blank_hold(1'b0),
         .porch_load(1'b0),
         .h_back_i  (4'd0),
         .h_front_i (4'd0),

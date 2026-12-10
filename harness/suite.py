@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from typing import List
 
-from harness import batch_profiles, dual_slot, synth_parse, timing_table, wave_parse
+from harness import batch_profiles, blank_policy, dual_slot, synth_parse, timing_table, wave_parse
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs"
@@ -126,7 +126,8 @@ def window_view() -> dict:
         "summary": "有效窗由行肩与场肩夹出",
         "lines": [
             f"坐标激励：{xy}",
-            "窗外坐标必须归零，窗内横纵从零起算。",
+            f"消隐听边口径：{blank_policy.convention_label()}（窗内零基起算不动）。",
+            "窗外坐标按听边裁决：驱零则四处消隐全零，粘末则粘进消隐前末合法点。",
         ],
         "table": {"headers": ["行向项", "拍数"], "rows": rows},
         "ok": xy == "XY_PASS",
@@ -140,12 +141,17 @@ def coords_view() -> dict:
         "title": "坐标校尺",
         "summary": "多套激励对拍" if ok else "仍有激励未过",
         "lines": [
-            "校尺覆盖主激励、坐标、中途清场、肩宽装载。",
+            "校尺覆盖主激励、坐标、中途清场、肩宽装载、消隐听边对拍。",
             f"最近坐标标记：{wave_parse.xy_banner()}",
+            f"消隐听边：{wave_parse.blank_banner()} · 口径 {blank_policy.convention_label()}",
         ],
         "table": {"headers": ["序号", "用例", "状态"], "rows": rows},
         "ok": ok,
     }
+
+
+def blank_view() -> dict:
+    return blank_policy.blank_view()
 
 
 def run_mid() -> dict:
@@ -191,7 +197,7 @@ def guide_view() -> dict:
         "lines": [
             "本仓是扫描线时序发生器，不是同步队列，也不是温度格网。",
             "页面只展示摘要、条目和表格，不展示原始结构包。",
-            "合取要求：波形、中途、肩宽、坐标、综合、双册、邻签禁串、并跑同时过。",
+            "合取要求：波形、中途、肩宽、坐标、消隐听边、综合、双册、邻签禁串、并跑同时过。",
             "不要做成游戏渲染器或 Canvas 画布。",
         ],
         "table": {
@@ -233,6 +239,7 @@ def run_suite() -> dict:
     dual = dual_slot.dual_view()
     neighbor = run_neighbor()
     batch = batch_profiles.batch_view()
+    blank = blank_view()
     coords = coords_view()
     parts: List[str] = [
         f"行距/坐标：{'过' if sim['ok'] else '否'}",
@@ -242,6 +249,7 @@ def run_suite() -> dict:
         f"双册对读：{'过' if dual['ok'] else '否'}",
         f"邻签禁串：{'过' if neighbor['ok'] else '否'}",
         f"并跑时序：{'过' if batch['ok'] else '否'}",
+        f"消隐听边：{'过' if blank['ok'] else '否'}（{blank_policy.convention_label()}）",
         f"坐标校尺：{'过' if coords['ok'] else '否'}",
     ]
     ok = all(
@@ -253,6 +261,7 @@ def run_suite() -> dict:
             dual["ok"],
             neighbor["ok"],
             batch["ok"],
+            blank["ok"],
             coords["ok"],
         ]
     )

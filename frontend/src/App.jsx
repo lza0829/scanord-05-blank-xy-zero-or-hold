@@ -20,6 +20,7 @@ const NAV = [
   ["/porch", "消隐肩宽"],
   ["/window", "有效窗格"],
   ["/coords", "坐标校尺"],
+  ["/blank", "消隐听边"],
   ["/synth", "综合净室"],
   ["/dual", "双册对读"],
   ["/neighbor", "邻签禁串"],
@@ -166,6 +167,7 @@ export default function App() {
         <Route path="/porch" element={<Page title="消隐肩宽" path="/api/porch" method="POST" runLabel="跑肩宽" />} />
         <Route path="/window" element={<Page title="有效窗格" path="/api/window" />} />
         <Route path="/coords" element={<Page title="坐标校尺" path="/api/coords" />} />
+        <Route path="/blank" element={<Page title="消隐听边" path="/api/blank" method="POST" runLabel="跑听边对拍" />} />
         <Route path="/synth" element={<Page title="综合净室" path="/api/synth" method="POST" runLabel="跑综合" />} />
         <Route path="/dual" element={<Page title="双册对读" path="/api/dual" />} />
         <Route path="/neighbor" element={<Page title="邻签禁串" path="/api/neighbor" method="POST" runLabel="跑邻签" />} />

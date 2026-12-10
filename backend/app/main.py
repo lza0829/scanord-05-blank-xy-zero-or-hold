@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from harness import dual_slot, suite
+from harness import blank_policy, dual_slot, suite
 
 app = FastAPI(title="场序", version="0.2.0")
 app.add_middleware(
@@ -80,6 +80,11 @@ def api_window():
 @app.get("/api/coords")
 def api_coords():
     return ui_only(suite.coords_view())
+
+
+@app.post("/api/blank")
+def api_blank():
+    return ui_only(suite.blank_view())
 
 
 @app.post("/api/mid")

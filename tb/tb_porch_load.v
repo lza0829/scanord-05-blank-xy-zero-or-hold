@@ -20,6 +20,7 @@ module tb_porch_load;
         .pol_v_low (1'b1),
         .mid_arm   (1'b0),
         .mid_line  (5'd0),
+        .blank_hold(1'b0),
         .porch_load(porch_load),
         .h_back_i  (4'd5),
         .h_front_i (4'd4),

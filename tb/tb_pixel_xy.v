@@ -19,6 +19,7 @@ module tb_pixel_xy;
         .pol_v_low (1'b1),
         .mid_arm   (1'b0),
         .mid_line  (5'd0),
+        .blank_hold(1'b0),
         .porch_load(1'b0),
         .h_back_i  (4'd0),
         .h_front_i (4'd0),

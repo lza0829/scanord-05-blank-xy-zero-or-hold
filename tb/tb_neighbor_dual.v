@@ -9,6 +9,7 @@ module tb_neighbor_dual;
     reg mid_arm_a = 0;
     reg mid_arm_b = 0;
     reg porch_load = 0;
+    reg blank_hold = 0;
     reg [3:0] hb = 3, hf = 2, vb = 2, vf = 1;
 
     wire hsync_a, vsync_a, de_a, frame_end_a, mid_fire_a;
@@ -23,6 +24,7 @@ module tb_neighbor_dual;
         .clk(clk), .rst_n(rst_n),
         .pol_h_low(1'b1), .pol_v_low(1'b1),
         .mid_arm(mid_arm_a), .mid_line(8'd4),
+        .blank_hold(blank_hold),
         .porch_load(porch_load),
         .h_back_i(hb), .h_front_i(hf), .v_back_i(vb), .v_front_i(vf),
         .hsync(hsync_a), .vsync(vsync_a), .de(de_a),
@@ -35,6 +37,7 @@ module tb_neighbor_dual;
         .clk(clk), .rst_n(rst_n),
         .pol_h_low(1'b1), .pol_v_low(1'b1),
         .mid_arm(mid_arm_b), .mid_line(8'd6),
+        .blank_hold(blank_hold),
         .porch_load(porch_load),
         .h_back_i(hb), .h_front_i(hf), .v_back_i(vb), .v_front_i(vf),
         .hsync(hsync_b), .vsync(vsync_b), .de(de_b),

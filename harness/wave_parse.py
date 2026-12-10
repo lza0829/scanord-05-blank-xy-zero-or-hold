@@ -43,11 +43,20 @@ def porch_banner() -> str:
     return "尚未跑肩宽装载"
 
 
+def blank_banner() -> str:
+    log = _text("blank.log")
+    for key in ("BLANK_PASS", "BLANK_FAIL"):
+        if key in log:
+            return key
+    return "尚未跑消隐听边"
+
+
 def scenario_rows() -> list[list[str]]:
     rows = [
         ["01", "主激励行场", "过" if "TB_PASS" in _text("sim.log") else "未过"],
         ["02", "坐标对读", "过" if "XY_PASS" in _text("xy.log") else "未过"],
         ["03", "中途清场脉冲", "过" if "MID_PASS" in _text("mid.log") else "未过"],
         ["04", "肩宽装载", "过" if "PORCH_PASS" in _text("porch.log") else "未过"],
+        ["05", "消隐听边对拍", "过" if "BLANK_PASS" in _text("blank.log") else "未过"],
     ]
     return rows
